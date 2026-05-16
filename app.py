@@ -1,7 +1,7 @@
-# python -m venv venv
-# venv/scripts/activate
-# pip install flask
-# pip install python-dotenv
+# python -m venv venv - cria o ambiente virtual
+# venv/scripts/activate - ativa o ambiente virtual
+# pip install -r requirements.txt - instala as dependências do projeto
+# pip freeze > requirements.txt - salva as dependências do projeto no arquivo requirements.txt
 from flask import *
 from dotenv import load_dotenv
 import os
