@@ -28,14 +28,10 @@ def index():
         email = request.form.get('email')
         senha = request.form.get('senha')
         print(email,senha)
-
         resposta = supabase.table('usuarios').select('*').eq('email',email).eq('senha',senha).execute()
-        
         if len(resposta.data) > 0:
-
             print(resposta)
             session['id_usuario'] = resposta.data[0]['id']
-
             return redirect(url_for('tarefas'))
         else:
             print('Usuário não cadastrado')
@@ -48,8 +44,10 @@ def tarefas():
         print('Usuário não logado')
         return redirect(url_for('index'))
     
-    print(session['id_usuario'])
-    return render_template('tarefas.html')
+    id = session['id_usuario']
+    resposta = supabase.table('tarefas').select('*').eq('usuario_id',id).execute()
+    
+    return render_template('tarefas.html',tarefas = resposta.data)
 
 @app.route('/cadastro')
 def cadastro():
